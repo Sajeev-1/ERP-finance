@@ -1,0 +1,23 @@
+{
+  "name": "finance-company-erp",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Finance Company ERP \u2014 monorepo (NestJS API + React PWA)",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter ./backend --filter ./frontend dev",
+    "dev:backend": "pnpm --filter ./backend start:dev",
+    "dev:frontend": "pnpm --filter ./frontend dev",
+    "build": "pnpm -r build",
+    "lint": "pnpm -r lint",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "test:e2e": "pnpm --filter ./backend test:e2e",
+    "db:inspect": "pnpm --filter ./backend db:inspect",
+    "seed": "pnpm --filter ./backend seed",
+    "seed:demo": "pnpm --filter ./backend seed:demo"
+  },
+  "packageManager": "pnpm@10.34.9"
+}

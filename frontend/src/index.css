@@ -1,0 +1,243 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/plus-jakarta-sans';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design tokens. Indigo primary on cool neutral surfaces. The app shell (sidebar
+ * tone) frames an inset content panel (background), which holds white cards.
+ */
+:root {
+  color-scheme: light;
+  --radius: 0.75rem;
+  --sidebar: oklch(0.962 0.007 274);
+  --background: oklch(0.986 0.003 274);
+  --foreground: oklch(0.21 0.025 275);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.21 0.025 275);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.21 0.025 275);
+  --primary: oklch(0.511 0.23 277);
+  --primary-foreground: oklch(0.99 0.004 274);
+  --secondary: oklch(0.963 0.007 274);
+  --secondary-foreground: oklch(0.28 0.03 275);
+  --muted: oklch(0.963 0.007 274);
+  --muted-foreground: oklch(0.52 0.022 272);
+  --accent: oklch(0.956 0.022 277);
+  --accent-foreground: oklch(0.42 0.2 277);
+  --destructive: oklch(0.577 0.245 27.3);
+  --success: oklch(0.6 0.15 160);
+  --warning: oklch(0.75 0.16 70);
+  --border: oklch(0.922 0.007 274);
+  --input: oklch(0.895 0.01 274);
+  --ring: oklch(0.585 0.2 277);
+  /* Validated categorical chart slots (dataviz reference palette, light) */
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --sidebar-foreground: oklch(0.32 0.025 275);
+  --sidebar-muted: oklch(0.56 0.02 272);
+  --sidebar-accent: oklch(1 0 0);
+  --sidebar-border: oklch(0.91 0.008 274);
+  /* Brand gradient (buttons, logo) and the darker hero gradient behind white text. */
+  --brand-from: oklch(0.53 0.23 277);
+  --brand-to: oklch(0.56 0.24 300);
+  --hero-from: oklch(0.47 0.21 277);
+  --hero-to: oklch(0.47 0.22 302);
+  --elev-1: 0 1px 2px 0 rgb(17 24 39 / 0.04), 0 1px 3px 0 rgb(17 24 39 / 0.05);
+  --elev-2: 0 12px 32px -12px rgb(17 24 39 / 0.18), 0 4px 8px -4px rgb(17 24 39 / 0.06);
+}
+
+.dark {
+  color-scheme: dark;
+  --sidebar: oklch(0.13 0.012 275);
+  --background: oklch(0.16 0.015 275);
+  --foreground: oklch(0.955 0.005 274);
+  --card: oklch(0.195 0.018 275);
+  --card-foreground: oklch(0.955 0.005 274);
+  --popover: oklch(0.21 0.02 275);
+  --popover-foreground: oklch(0.955 0.005 274);
+  --primary: oklch(0.72 0.15 278);
+  --primary-foreground: oklch(0.17 0.04 277);
+  --secondary: oklch(0.24 0.018 275);
+  --secondary-foreground: oklch(0.955 0.005 274);
+  --muted: oklch(0.235 0.018 275);
+  --muted-foreground: oklch(0.71 0.016 272);
+  --accent: oklch(0.26 0.04 277);
+  --accent-foreground: oklch(0.88 0.06 277);
+  --destructive: oklch(0.65 0.2 25);
+  --success: oklch(0.7 0.15 160);
+  --warning: oklch(0.8 0.15 80);
+  --border: oklch(1 0 0 / 8%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.68 0.16 278);
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --sidebar-foreground: oklch(0.86 0.01 274);
+  --sidebar-muted: oklch(0.62 0.016 272);
+  --sidebar-accent: oklch(1 0 0 / 7%);
+  --sidebar-border: oklch(1 0 0 / 7%);
+  --brand-from: oklch(0.74 0.14 278);
+  --brand-to: oklch(0.76 0.13 305);
+  --hero-from: oklch(0.42 0.19 277);
+  --hero-to: oklch(0.42 0.2 302);
+  --elev-1: 0 1px 2px 0 rgb(0 0 0 / 0.3);
+  --elev-2: 0 16px 40px -12px rgb(0 0 0 / 0.6);
+}
+
+@theme inline {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Plus Jakarta Sans Variable', 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --shadow-card: var(--elev-1);
+  --shadow-elevated: var(--elev-2);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-muted: var(--sidebar-muted);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-border: var(--sidebar-border);
+}
+
+/* Brand gradient fills. */
+@utility bg-brand {
+  background-image: linear-gradient(135deg, var(--brand-from), var(--brand-to));
+}
+@utility bg-hero {
+  background-image:
+    radial-gradient(120% 120% at 100% 0%, oklch(1 0 0 / 0.16) 0%, transparent 55%),
+    linear-gradient(135deg, var(--hero-from), var(--hero-to));
+}
+/* Faint dotted grid used behind the login hero and empty states. */
+@utility bg-dot-grid {
+  background-image: radial-gradient(currentColor 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--border) transparent;
+  }
+  body {
+    @apply bg-sidebar text-foreground antialiased;
+    font-feature-settings: 'cv11' 1, 'ss03' 1;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.015em;
+  }
+  ::selection {
+    background: color-mix(in oklch, var(--primary) 22%, transparent);
+  }
+  /* Native selects keep their accessible behaviour but lose the platform arrow. */
+  select[data-slot='native-select'] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%236b7280' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.6rem center;
+    background-size: 0.9rem;
+  }
+  .dark select[data-slot='native-select'] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239ca3af' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 15 5 5 5-5M7 9l5-5 5 5'/%3E%3C/svg%3E");
+  }
+  .dark select option {
+    background: var(--popover);
+  }
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  * {
+    scrollbar-width: thin;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Receipts, statements and reports print without the app chrome. */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
+  /* Tables flow across the page instead of scrolling or clipping. */
+  [data-slot='table-container'],
+  [data-slot='data-table'],
+  .overflow-x-auto {
+    overflow: visible !important;
+  }
+  th,
+  td {
+    white-space: normal !important;
+    padding-left: 6px !important;
+    padding-right: 6px !important;
+  }
+  table {
+    font-size: 9.5pt;
+  }
+  [data-slot='card'] {
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+  main {
+    padding: 0 !important;
+  }
+  /* The shell scrolls inside a fixed-height panel on screen; on paper everything flows. */
+  .app-shell,
+  .app-panel,
+  #main {
+    display: block !important;
+    height: auto !important;
+    overflow: visible !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #fff !important;
+  }
+}
+.print-only {
+  display: none;
+}

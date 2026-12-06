@@ -1,0 +1,18 @@
+# Build context is the repo root (pnpm workspace + single lockfile).
+# Secrets must never enter an image layer.
+**/.env
+**/.env.*
+!**/.env.example
+
+**/node_modules
+**/dist
+**/dev-dist
+**/coverage
+**/*.tsbuildinfo
+**/uploads
+**/*.log
+
+.git
+.idea
+.vscode
+docs

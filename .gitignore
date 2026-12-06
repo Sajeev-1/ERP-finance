@@ -1,0 +1,28 @@
+# Dependencies
+node_modules/
+
+# Builds
+dist/
+build/
+coverage/
+*.tsbuildinfo
+dev-dist/
+
+# Environment / secrets — never commit real credentials
+.env
+.env.*
+!.env.example
+!**/.env.example
+
+# Runtime data
+uploads/
+backend/uploads/
+logs/
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json

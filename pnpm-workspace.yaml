@@ -1,0 +1,14 @@
+packages:
+  - backend
+  - frontend
+
+# Native / binary packages allowed to run install scripts
+onlyBuiltDependencies:
+  - argon2
+  - '@nestjs/core'
+  - mongodb-memory-server
+  - esbuild
+
+# Install-time telemetry pulled in transitively (swagger-ui) — keep disabled
+ignoredBuiltDependencies:
+  - '@scarf/scarf'

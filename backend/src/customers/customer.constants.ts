@@ -1,0 +1,14 @@
+export const CUSTOMER_TYPES = ['INDIVIDUAL', 'CORPORATE'] as const;
+export type CustomerType = (typeof CUSTOMER_TYPES)[number];
+export const CUSTOMER_STATUSES = ['ACTIVE', 'INACTIVE', 'BLACKLISTED'] as const;
+export type CustomerStatus = (typeof CUSTOMER_STATUSES)[number];
+export const KYC_STATUSES = ['PENDING', 'SUBMITTED', 'VERIFIED', 'REJECTED'] as const;
+export type KycStatus = (typeof KYC_STATUSES)[number];
+export const RISK_RATINGS = ['LOW', 'MEDIUM', 'HIGH'] as const;
+export type RiskRating = (typeof RISK_RATINGS)[number];
+export const TITLES = ['Mr', 'Mrs', 'Ms', 'Miss', 'Dr', 'Rev', 'Prof'] as const;
+export const GENDERS = ['MALE', 'FEMALE'] as const;
+export const MARITAL_STATUSES = ['SINGLE', 'MARRIED', 'DIVORCED', 'WIDOWED'] as const;
+export const LANGUAGES = ['SINHALA', 'TAMIL', 'ENGLISH'] as const;
+export const INTERACTION_TYPES = ['CALL', 'VISIT', 'MEETING', 'EMAIL', 'SMS', 'NOTE'] as const;
+export type InteractionType = (typeof INTERACTION_TYPES)[number];

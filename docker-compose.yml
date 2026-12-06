@@ -1,0 +1,46 @@
+# Production-style stack: nginx (PWA + /api proxy) in front of the NestJS API.
+# MongoDB is not run here: the API connects to MongoDB Atlas (database ER-ask) using
+# MONGODB_URI from backend/.env, which is never baked into an image.
+#
+#   cp backend/.env.example backend/.env   # then fill in real values
+#   docker compose up --build -d
+#   docker compose run --rm backend node dist/scripts/seed.js   # first run only
+
+name: finance-erp
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    env_file:
+      - path: backend/.env
+        required: true
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+      UPLOAD_DIR: /app/uploads
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: "true"
+      CORS_ORIGINS: ${PUBLIC_ORIGIN:-http://localhost:8080}
+      SWAGGER_ENABLED: ${SWAGGER_ENABLED:-false}
+    volumes:
+      - uploads:/app/uploads
+    expose:
+      - "3000"
+    restart: unless-stopped
+    stop_grace_period: 20s
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    ports:
+      - "${FRONTEND_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  uploads:

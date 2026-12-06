@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/oxlint/configuration_schema.json",
+  "rules": {
+    "typescript/no-explicit-any": "off",
+    "typescript/no-floating-promises": "error",
+    // Spreads here copy DTOs (plain data) or .lean()/toObject() query results into new objects;
+    // the rule only sees the declared class types and cannot tell those apart from hydrated documents.
+    "typescript/no-misused-spread": "off"
+  },
+  "env": {
+    "node": true
+  }
+}
